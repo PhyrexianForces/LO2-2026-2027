@@ -21,7 +21,7 @@ import java.util.List;
 
 @TeleOp
 public class LO2leop extends OpMode{
-  private DcMotorEx frontLeftWheel, frontRightWheel, backLeftWheel, backRightWheel, intakeMotor, outtakeMotor, hoodServo, wheelMotor, outtakeRotateMotor;
+  private DcMotorEx frontLeftWheel, frontRightWheel, backLeftWheel, backRightWheel, intakeMotor, outtakeMotor, wheelMotor, outtakeRotateMotor;
   private static final boolean useWebcam = true;
   Limelight3A limelight3A;
   double theAngle;
@@ -134,12 +134,16 @@ public class LO2leop extends OpMode{
 
   @Override
   public void loop() {
+    double targetX = 0;
+    double targetY = 0;
+    double targetA = 0;
     double velocity = 0;
+
      LLResult llResult = limelight3A.getLatestResult();
      if (llResult != null && llResult.isValid()) {
-       double targetX = llResult.getTx();
-       double targetY = llResult.getTy();
-       double targetA = llResult.getTa();
+       targetX = llResult.getTx();
+       targetY = llResult.getTy();
+       targetA = llResult.getTa();
 
        velocity = calculateShotVelocity(distanceToTarget(targetY));
      }
@@ -179,6 +183,14 @@ public class LO2leop extends OpMode{
     if (gamepad2.dpad_left) {
       outtakeRotateMotor.setPower(1);
     } else if (gamepad2.dpad_right) {
+      outtakeRotateMotor.setPower(-1);
+    } else {
+      outtakeRotateMotor.setPower(0);
+    }
+    if (targetX < 0) {
+      outtakeRotateMotor.setPower(1);
+    }
+    else if (targetX > 0) {
       outtakeRotateMotor.setPower(-1);
     } else {
       outtakeRotateMotor.setPower(0);
