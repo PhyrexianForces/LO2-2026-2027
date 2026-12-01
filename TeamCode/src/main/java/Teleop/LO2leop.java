@@ -146,6 +146,9 @@ public class LO2leop extends OpMode{
        targetA = llResult.getTa();
 
        velocity = calculateShotVelocity(distanceToTarget(targetY));
+
+       //Turns m/s into RPM
+       velocity = (velocity * 60) / (Math.PI * 0.95);
      }
 
     //Determines the inputs of the gamepad
@@ -155,7 +158,7 @@ public class LO2leop extends OpMode{
 
     if (gamepad2.a || gamepad2.y || gamepad2.b) {
       if (autoAiming) {
-          outtakeMotor.setVelocity(velocity / 4661);
+          outtakeMotor.setVelocity(velocity);
       } else {
         if (gamepad2.a) {
           //1.76 m/s
