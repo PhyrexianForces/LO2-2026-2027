@@ -8,8 +8,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -89,7 +87,7 @@ public class LO2onomous extends OpMode {
         return (targetHeight - limelightHeight) / Math.tan(targetY + LMAD);
     }
 
-    double[] getNectar() {
+    double[] getPollen() {
         double[] targetPos = new double[3];
         limelight3A.pipelineSwitch(1);
         pipeline = 1;
@@ -122,21 +120,26 @@ public class LO2onomous extends OpMode {
         limelight3A.start();
     }
 
-    double robotVelocity = 2;
-
-    @Override
-    public void loop () {
-        double[] nectarPos = getNectar();
-        double nectarDist = distanceToTarget(nectarPos[1], true);
+    void pickupPollen() {
+        double[] pollenPos = getPollen();
+        double pollenDist = distanceToTarget(pollenPos[1], true);
+        double velocity = 1;
 
         frontRightWheel.setPower(1);
         frontLeftWheel.setPower(1);
+        intakeMotor.setPower(1);
         try {
-            sleep(500);
+            sleep((long) ((pollenDist / velocity) * 1000));
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+        intakeMotor.setPower(0);
         frontLeftWheel.setPower(0);
         frontRightWheel.setPower(0);
+    }
+
+    @Override
+    public void loop () {
+        pickupPollen();
     }
 }
